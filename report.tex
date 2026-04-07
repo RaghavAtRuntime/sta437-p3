@@ -20,7 +20,7 @@ A Multivariate Analysis of the World Values Survey}
 \onehalfspacing
 
 \begin{abstract}
-    This study investigates a fundamental tension in comparative sociology: whether cultural values are organized by transnational latent dimensions or cohesive national clusters. Using 19,364 observations from 10 countries in a World Values Survey (WVS) sample, I clean negative-coded responses, compare imputation with complete-case removal, and then use exploratory data analysis, multivariate normality checks, MANOVA, principal component analysis (PCA), factor analysis (FA), and linear discriminant analysis (LDA) with cross-validation. Results indicate a dual pattern: respondents from different countries overlap substantially in low-dimensional value space, yet country labels remain predictable at better-than-chance levels (LDA test accuracy $\approx 0.445$; CV accuracy $\approx 0.438$ vs chance $0.10$). In short, countries matter, but they do not fully define cultural values.
+    In this project, I asked whether cultural values are mainly organized by shared cross-national dimensions or by country-specific clusters. Using 19,364 observations from 10 countries in a World Values Survey (WVS) sample, I cleaned negative-coded responses, compared country-wise median imputation with complete-case removal, and then ran exploratory data analysis, multivariate normality checks, MANOVA, principal component analysis (PCA), factor analysis (FA), and linear discriminant analysis (LDA) with cross-validation. I found a mixed pattern: respondents from different countries overlap a lot in low-dimensional value space, but country labels are still predictable above chance (LDA test accuracy $\approx 0.445$; CV accuracy $\approx 0.438$ vs chance $0.10$). My overall conclusion is that country still matters, but it does not fully determine cultural values.
 \end{abstract}
 
 \clearpage
@@ -28,9 +28,9 @@ A Multivariate Analysis of the World Values Survey}
 \clearpage
 
 \section{Introduction}
-The World Values Survey gives us comparable measures of social, political, and moral attitudes across countries. That makes it a good dataset for asking whether values mostly line up with national borders or whether people from different countries still share similar underlying value patterns.
+The World Values Survey gives comparable measures of social, political, and moral attitudes across countries. I used it to test whether values mostly line up with national borders, or whether people from different countries still share the same underlying value patterns.
 
-This question matters because we often talk about "country culture" as if it were a single thing. If value dimensions are shared across borders, then country-level summaries can hide real overlap and variation. If countries separate clearly in multivariate space, then national boundaries still tell us something important about culture.
+This question matters because "country culture" is often treated like one fixed profile. If value dimensions are shared across borders, country-level summaries can hide overlap and within-country variation. If countries separate clearly in multivariate space, then national boundaries still carry strong information about culture.
 The empirical strategy and corresponding evidence are developed in Section~\ref{sec:methods}.
 
 \section{Data and Preprocessing}
@@ -47,94 +47,94 @@ Because the variables use different scales, the covariance-based analyses use st
 \]
 
 \section{EDA and Motivation}
-The first plots help show why a multivariate approach makes sense.
+My first plots were meant to check whether a multivariate analysis was actually justified.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.85\textwidth]{figures/fig1_corr_heatmap.png}
-    \caption{Correlation heatmap for value indicators. Pairwise dependence is generally modest, but a few clear blocks appear around religiosity, work/family orientation, and civic-attitudinal items, suggesting a structured underlying dimensionality rather than stochastic variation.}
+    \caption{Correlation heatmap for value indicators. Most pairwise relationships are modest, but clear blocks appear around religiosity, work/family orientation, and civic-attitudinal items. This suggested to me that there is real latent structure, not just random noise.}
     \label{fig:corr}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.9\textwidth]{figures/fig2_country_boxplots.png}
-    \caption{Country-level boxplots for democracy importance and importance of religion. Countries do differ, but the patterns overlap a lot, so the differences are real without being perfectly separated. That is why the next step is to test the full multivariate picture instead of relying only on side-by-side plots.}
+    \caption{Country-level boxplots for democracy importance and importance of religion. Countries do differ, but there is also clear overlap, so the separation is far from perfect. After seeing this, I moved to multivariate tests instead of relying only on side-by-side univariate plots.}
     \label{fig:boxplots}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/fig3_life_satisfaction_hist.png}
-    \caption{Marginal distribution of life satisfaction. The skew toward higher categories is a reminder that these survey responses are not perfectly normal, so later normality checks should be treated as guidance rather than an all-or-nothing test.}
+    \caption{Marginal distribution of life satisfaction. The right-skewed shape reminded me that these ordinal survey responses are not perfectly normal, so I treated later normality checks as diagnostics rather than pass/fail rules.}
     \label{fig:lifehist}
 \end{figure}
 
 \section{Methods and Results}
 \label{sec:methods}
 \subsection{Assumption Checks and Global Country Differences}
-Multivariate normality is assessed with the Henze-Zirkler test. Because strict normality is unlikely in large survey data, results are interpreted as a diagnostic rather than a binary gatekeeping criterion. Country-level mean vector differences are tested with MANOVA.
+I assessed multivariate normality with the Henze-Zirkler test. Because strict normality is unlikely in large survey datasets, I treated this as a diagnostic rather than a hard gatekeeping criterion. I then used MANOVA to test whether country-level mean vectors differ jointly.
 
-This section follows directly from the EDA. The plots suggest that countries differ, but they do not say whether those differences still show up once the variables are considered together. MANOVA answers that question.
+This step followed directly from the EDA. The plots suggested country differences, but they could not tell me whether those differences persisted once all indicators were considered together. MANOVA answers that directly.
 
-The Henze-Zirkler diagnostic rejected multivariate normality ($H_Z \approx 2.50$, $p < 0.001$), which is unsurprising for high-$n$ ordinal survey data. MANOVA showed strong country-level mean-vector differences (Wilks' $\lambda \approx 0.002$, Pillai trace $\approx 2.13$, both $p < 0.001$), supporting the existence of cross-country heterogeneity in the joint value profile.
+The Henze-Zirkler diagnostic rejected multivariate normality ($H_Z \approx 2.50$, $p < 0.001$), which was expected for high-$n$ ordinal survey data. MANOVA showed strong country-level mean-vector differences (Wilks' $\lambda \approx 0.002$, Pillai trace $\approx 2.13$, both $p < 0.001$), confirming cross-country heterogeneity in the joint value profile.
 
 \subsection{Principal Component Analysis}
-PCA identifies major axes of variation in standardized value space.
+I used PCA to identify major axes of variation in standardized value space.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.72\textwidth]{figures/fig4_pca_scree.png}
-    \caption{Cumulative explained variance from PCA. The elbow shows that a few axes capture a useful amount of the variation, but not enough to reduce the whole dataset to one national dimension. PCA is helping us summarize the structure, not forcing the countries into neat boxes.}
+    \caption{Cumulative explained variance from PCA. The elbow pattern shows that a few axes capture a useful share of variance, but not enough to reduce everything to one country-based dimension. I used this as a compact summary of structure, not as evidence of clean national clusters.}
     \label{fig:scree}
 \end{figure}
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{figures/fig5_pca_scatter.png}
-    \caption{Figure 5: High Cross-National Overlap in Principal Component Space. While country centroids differ, the heavy interleaving of individual observations suggests that cultural value dimensions are shared transnational traits rather than isolated national clusters.}
+    \caption{Figure 5: PCA projection showing how much respondents from different countries overlap in low-dimensional value space. Country centroids differ, but the heavy interleaving suggests that major value dimensions are shared across borders rather than split into isolated national blocks.}
     \label{fig:pca_scatter}
 \end{figure}
 
-The first two PCs explain about $24.2\%$ of total variance. The overlap in PC space is the key point: if countries were fully separate cultural islands, we would expect cleaner breaks. Instead, PCA points to broad shared value gradients with only partial country clustering.
+The first two PCs explain about $24.2\%$ of total variance. What surprised me most was how much overlap remained in PC space: if countries were fully separate cultural islands, I would expect cleaner breaks. Instead, I saw broad shared value gradients with only partial country clustering.
 
-While the MANOVA confirms that country-level differences are statistically significant, it does not reveal the geometric arrangement of those differences. PCA is therefore used to map these variations onto a low-dimensional space.
+MANOVA showed that country differences are statistically significant, but it did not show their geometry. I used PCA next to map those differences into a low-dimensional space.
 
 \subsection{Factor Analysis (General Method 1)}
-FA estimates latent continuous constructs underlying observed indicators.
+I then used FA to estimate latent continuous constructs underlying the observed indicators.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.58\textwidth]{figures/fig6_fa_loadings.png}
-    \caption{Two-factor loading matrix. The loadings matter because the variables group together in a way that makes social sense instead of looking random. That tells us the survey is picking up latent value orientations, not just isolated answers.}
+    \caption{Two-factor loading matrix. The variable groupings are interpretable rather than arbitrary, which suggests the survey items are capturing latent value orientations and not just isolated answers.}
     \label{fig:fa_loadings}
 \end{figure}
 
-The rotated loading matrix suggests a readable pattern: one factor lines up with religiosity, work, and family salience, while the other leans more toward egalitarian-trust items. That looks like a traditionalism-versus-civic-openness contrast. Country means do differ, but not in a way that looks like hard cultural walls.
+The rotated loading matrix showed a clear pattern: one factor lines up with religiosity, work, and family salience, while the other leans toward egalitarian-trust items. I interpreted this as a traditionalism-versus-civic-openness contrast. Country means do differ, but not in a way that looks like hard cultural walls.
 
-Having established that the data can be compressed into a few major axes of variance, we apply Factor Analysis to determine if these axes correspond to meaningful latent social constructs, such as ``Traditionalism'' or ``Secularism.''
+After seeing in PCA that the data could be compressed into a few major variance axes, I used FA to check whether those axes correspond to interpretable latent social constructs, such as ``Traditionalism'' or ``Secularism.''
 
 \subsection{Linear Discriminant Analysis (General Method 2)}
-LDA uses country as class label to evaluate how predictive value indicators are of national identity.
+After FA, I used LDA with country as the class label to evaluate how predictive the value indicators are of national identity.
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.78\textwidth]{figures/fig7_lda_confusion.png}
-    \caption{LDA confusion matrix on a held-out test split. The diagonal is clearly better than chance, but it is far from perfect, so national identity helps prediction without fully determining it. Countries are distinguishable in value space, but the boundaries stay fuzzy.}
+    \caption{LDA confusion matrix on a held-out test split. The diagonal is clearly above chance, but far from perfect. This means country helps prediction, but it does not fully determine respondent-level values.}
     \label{fig:lda}
 \end{figure}
 
-LDA achieved test accuracy $\approx 0.445$ (balanced accuracy $\approx 0.430$) versus a chance baseline of $0.10$ for 10 classes. Repeated stratified CV gave mean accuracy $\approx 0.438$ (SD $\approx 0.008$), indicating reproducible but moderate national separability.
+LDA achieved test accuracy $\approx 0.445$ (balanced accuracy $\approx 0.430$) versus a chance baseline of $0.10$ for 10 classes. Repeated stratified CV gave mean accuracy $\approx 0.438$ (SD $\approx 0.008$), which was broadly in line with what I expected from the initial PCA overlap.
 
-LDA follows FA because the factor model shows latent orientation, while LDA asks a different question: are those orientations strong enough to recover country membership? That moves the analysis from describing structure to checking how predictive it is.
+I placed LDA after FA on purpose: FA describes latent orientation, while LDA asks a different question, namely whether those orientations are strong enough to recover country membership. This shifted the analysis from structure description to predictive evaluation.
 
 \subsection{Extension: Robust Estimation and Sensitivity}
-To ensure findings are not driven by extreme respondents, robust Mahalanobis distances are estimated via minimum covariance determinant (MCD).
+To check that my main findings were not driven by extreme respondents, I estimated robust Mahalanobis distances using the minimum covariance determinant (MCD).
 
 \begin{figure}[H]
     \centering
     \includegraphics[width=0.8\textwidth]{figures/fig8_mcd_distances.png}
-    \caption{Distribution of robust squared Mahalanobis distances with a $97.5\%$ chi-square cutoff. The long right tail shows that a small group of respondents sits far from the center, but the main pattern is still set by the bulk of the sample. That is why the robustness check is worth doing.}
+    \caption{Distribution of robust squared Mahalanobis distances with a $97.5\%$ chi-square cutoff. The long right tail shows a small group far from the center, but most respondents still define the overall pattern. This is why I included the robustness check.}
     \label{fig:mcd}
 \end{figure}
 
@@ -142,30 +142,30 @@ MCD flagged about $10.76\%$ of observations as multivariate outliers. Sensitivit
 
 \section{Discussion}
 
-\subsection{The Duality of Culture}
-The results in Section~\ref{sec:methods} point to a substantive duality rather than a contradiction. On one hand, PCA geometry (Figure~\ref{fig:pca_scatter}) shows extensive cross-national overlap in individual-level value profiles, indicating that major attitudinal dimensions operate across borders. On the other hand, MANOVA and LDA demonstrate that national signatures are still statistically and predictively meaningful: country-level mean vectors differ strongly, and country labels can be recovered at rates well above chance.
+\subsection{A Mixed Pattern}
+The results in Section~\ref{sec:methods} show a mixed pattern rather than a contradiction. On one side, PCA geometry (Figure~\ref{fig:pca_scatter}) shows substantial cross-national overlap in individual-level value profiles, suggesting that major attitudinal dimensions operate across borders. On the other side, MANOVA and LDA show that national signatures remain statistically and predictively meaningful: country-level mean vectors differ strongly, and country labels can be recovered well above chance.
 
-Taken together, these findings support a layered interpretation of culture. The principal axes are broadly transnational, but their distributions are shifted enough across countries to preserve moderate national distinctiveness. In that sense, the evidence favors fuzzy boundaries rather than either extreme of full convergence or rigid cultural isolation.
+Taken together, I interpret this as layered structure. The main axes are broadly transnational, but their country-level distributions are shifted enough to preserve moderate national distinctiveness. So the evidence supports fuzzy boundaries, not full convergence and not rigid separation.
 
 \subsection{Convergence of Evidence}
-The extension analyses test whether this dual pattern survives reasonable perturbations.
+I used the extension analyses to check whether this mixed pattern survives reasonable perturbations.
 \begin{itemize}
     \item \textbf{Cross-validation stability:} repeated stratified CV gives LDA accuracy $\approx 0.438$ (SD $\approx 0.008$), very close to the held-out split result ($\approx 0.445$). This reduces concern that the classification signal is a lucky train/test split.
     \item \textbf{Missing-data sensitivity:} LDA CV accuracy is nearly unchanged between country-median imputation and complete-case analysis ($0.438$ vs $0.436$). This suggests the country-prediction result is not an artifact of the imputation choice.
     \item \textbf{Robust covariance/outlier sensitivity:} MCD flags about $10.76\%$ as multivariate outliers, but trimming changes PCA variance captured by PC1+PC2 only modestly ($0.242 \rightarrow 0.261$). The core geometric pattern (shared axes plus partial country separation) remains.
 \end{itemize}
 
-Because each check preserves the same qualitative tension between overlap and separability, the central interpretation is robust: regardless of outlier treatment, validation split, or missing-data branch, the data continue to show transnational latent structure alongside moderate country-level distinctiveness.
+Because each check preserved the same qualitative tension between overlap and separability, I am confident in the central interpretation: regardless of outlier treatment, validation split, or missing-data branch, the data continue to show transnational latent structure alongside moderate country-level distinctiveness.
 
 \section{Conclusion}
 The central question is: \emph{Do values cut across national boundaries?}
 
-The statistical evidence supports \emph{yes, but not completely}. Evidence for cross-border value structure comes from PCA/FA overlap and interpretable latent continua that are shared across countries (see Figure~\ref{fig:pca_scatter}). Evidence that national boundaries still matter comes from MANOVA significance and LDA performance above chance (test $\approx 0.445$, CV $\approx 0.438$).
+My statistical evidence supports \emph{yes, but not completely}. Evidence for cross-border value structure comes from PCA/FA overlap and interpretable latent continua shared across countries (see Figure~\ref{fig:pca_scatter}). Evidence that national boundaries still matter comes from MANOVA significance and LDA performance above chance (test $\approx 0.445$, CV $\approx 0.438$).
 
-The extension checks make this conclusion more credible. Cross-validation shows the predictive signal is reproducible, complete-case versus imputed analyses show little dependence on missing-data handling, and robust covariance sensitivity shows that outliers do not overturn the main geometry. So the most defensible conclusion is comparative: cultural value dimensions do cross national boundaries, while countries retain moderate, statistically detectable signatures.
+The extension checks strengthen this conclusion. Cross-validation shows the predictive signal is reproducible, complete-case versus imputed analyses show little dependence on missing-data handling, and robust covariance sensitivity shows that outliers do not overturn the main geometry. So my final conclusion is comparative: cultural value dimensions do cross national boundaries, while countries retain moderate, statistically detectable signatures.
 
 \subsection{PCA Clusters Versus LDA Boundaries}
-PCA and LDA answer different questions, and this contrast is exactly why both are needed. PCA describes the geometry of variation and shows substantial overlap in shared axes across countries. LDA evaluates boundary sharpness and shows that country can be recovered better than chance, but far from perfectly. Together, they imply fuzzy national boundaries in a common transnational value space.
+PCA and LDA answer different questions, and that contrast is why I needed both. PCA describes the geometry of variation and shows substantial overlap in shared axes across countries. LDA evaluates boundary sharpness and shows that country can be recovered better than chance, but far from perfectly. Together, they imply fuzzy national boundaries in a common transnational value space.
 
 \paragraph{Limitations}
 Country labels are coarse proxies for culture, measurement invariance is not fully tested, and cross-sectional design limits causal interpretation.
